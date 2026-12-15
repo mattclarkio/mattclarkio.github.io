@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matt Clark</title>
+<meta name="claude:search" content="Personal one-page site for Matt Clark of Afton Technology, an independent digital services consultant with 18+ years of experience and CISSP, PMP, and AWS Solutions Architect certifications. Acts as a digital business card: a short intro, credentials, four focus areas (secure infrastructure, security and compliance, product engineering, delivery leadership), and a link to get in touch on LinkedIn. Clean, technical, dark-capable design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: single narrow column, left-aligned, mono eyebrows over grotesque headings; ink/steel palette with a teal signal accent */
+:root{
+  --bg:#f4f5f3;
+  --surface:#ffffff;
+  --ink:#1a1f24;
+  --muted:#5a6470;
+  --line:#dfe2dd;
+  --accent:#0f8a7e;
+  --accent-soft:#e2f0ed;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1316;
+    --surface:#151b1f;
+    --ink:#e8ebe8;
+    --muted:#9aa5ad;
+    --line:#273036;
+    --accent:#3ec9b6;
+    --accent-soft:#16302d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1316;
+  --surface:#151b1f;
+  --ink:#e8ebe8;
+  --muted:#9aa5ad;
+  --line:#273036;
+  --accent:#3ec9b6;
+  --accent-soft:#16302d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  justify-content:center;
+}
+.wrap{
+  width:100%;
+  max-width:720px;
+  padding:clamp(28px,7vw,72px) clamp(20px,5vw,40px);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(36px,6vw,56px);
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:500;
+}
+/* Header */
+header{display:flex;flex-direction:column;gap:18px}
+.name{
+  font-size:clamp(2.4rem,9vw,3.6rem);
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.02;
+  text-wrap:balance;
+  align-self:start;
+  width:fit-content;
+  max-width:100%;
+  transform:scaleX(1.07);
+  transform-origin:left center;
+}
+.role{
+  font-size:clamp(1.05rem,3.3vw,1.25rem);
+  color:var(--muted);
+  font-weight:500;
+  max-width:38ch;
+  text-wrap:balance;
+}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.creds span{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:5px 10px;
+  border-radius:6px;
+}
+.intro{
+  font-size:1.02rem;
+  color:var(--ink);
+  max-width:62ch;
+}
+.intro strong{font-weight:600}
+/* Focus areas */
+.services{display:flex;flex-direction:column;gap:14px}
+.svc-head{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px 20px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.card .num{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.74rem;
+  color:var(--accent);
+  font-weight:500;
+}
+.card h3{
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.card p{
+  font-size:.9rem;
+  color:var(--muted);
+  line-height:1.5;
+}
+/* Contact */
+.contact{display:flex;flex-direction:column;gap:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+a.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+  padding:12px 18px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  color:var(--ink);
+  background:var(--surface);
+  transition:border-color .15s ease,color .15s ease;
+}
+a.btn:hover{border-color:var(--accent);color:var(--accent)}
+a.btn.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+:root[data-theme="dark"] a.btn.primary,
+.btn.primary{color:#06201d}
+a.btn.primary:hover{color:#06201d;opacity:.9}
+a.btn svg{width:17px;height:17px;flex-shrink:0}
+.contact-note{font-size:.9rem;color:var(--muted)}
+.contact-note code{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.86rem;
+  color:var(--ink);
+}
+/* Footer */
+footer{
+  border-top:1px solid var(--line);
+  padding-top:22px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.74rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+}
+@media (max-width:460px){
+  .grid{grid-template-columns:1fr}
+}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1 class="name">Matt Clark</h1>
+    <p class="role">Digital Services Consultant</p>
+    <div class="creds">
+      <span>CISSP</span>
+      <span>PMP</span>
+      <span>AWS Solutions Architect</span>
+      <span>Azure</span>
+      <span>GCP</span>
+    </div>
+    <p class="intro">Building secure digital services for over 18 years across civic tech, open science, and the public sector, from <strong>software and infrastructure engineering</strong> to <strong>AI and information security</strong>.</p>
+  </header>
+
+  <section class="services">
+    <div class="grid">
+      <div class="card">
+        <h3>Secure infrastructure</h3>
+        <p>Designing and implementing systems on AWS, Azure, &amp; GCP. IaC in Terraform, orchestrated with Kubernetes, hardened by default. Least privilege, encryption, and incident response built in.</p>
+      </div>
+      <div class="card">
+        <h3>Information security &amp; GRC</h3>
+        <p>Leading security programs as a CISSP. SOC 2, NIST, and GDPR controls. Testing systems with vulnerability assessments and penetration testing. Remediating findings and audit preparation.</p>
+      </div>
+      <div class="card">
+        <h3>Product engineering</h3>
+        <p>Building with LLMs, NLP, and RAG. Tuning relevancy and building retrieval pipelines on open-source stacks, along with the application engineering to deliver them, from APIs and services to human interfaces.</p>
+      </div>
+      <div class="card">
+        <h3>Delivery &amp; leadership</h3>
+        <p>Guiding projects, PMP and Scrum certified. Keeping delivery agile, managing risk, and reporting to stakeholders. Advising on technology and building continuous-delivery pipelines.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/mattclark-io/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05C20.4 8.65 21 11 21 14.1V21h-4v-6.1c0-1.45-.03-3.3-2-3.3-2 0-2.3 1.57-2.3 3.2V21H9z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Afton Technology</span>
+  </footer>
+</main>
+</body>
+</html>
